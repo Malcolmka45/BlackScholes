@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Real Estate Planner</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="mortgage">Mortgage</button>
+        <button class="tab-btn" data-tab="rental">Rental Analysis</button>
+        <button class="tab-btn" data-tab="appreciation">Appreciation</button>
+        <button class="tab-btn" data-tab="compare">Compare Properties</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- MORTGAGE TAB -->
+    <section id="tab-mortgage" class="tab-content active">
+      <h2>Mortgage Calculator</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Loan Details</h3>
+          <label>Home Price ($)
+            <input type="number" id="mort-price" value="500000" min="0" step="1000" />
+          </label>
+          <label>Down Payment (%)
+            <input type="number" id="mort-down-pct" value="20" min="0" max="100" step="0.5" />
+          </label>
+          <label>Down Payment ($)
+            <input type="number" id="mort-down-amt" value="100000" min="0" step="1000" />
+          </label>
+          <label>Annual Interest Rate (%)
+            <input type="number" id="mort-rate" value="7.0" min="0" max="30" step="0.05" />
+          </label>
+          <label>Loan Term (years)
+            <select id="mort-term">
+              <option value="30" selected>30 years</option>
+              <option value="20">20 years</option>
+              <option value="15">15 years</option>
+              <option value="10">10 years</option>
+            </select>
+          </label>
+          <label>Property Tax (annual $)
+            <input type="number" id="mort-tax" value="6000" min="0" step="100" />
+          </label>
+          <label>Home Insurance (annual $)
+            <input type="number" id="mort-insurance" value="1500" min="0" step="100" />
+          </label>
+          <label>PMI (monthly $, 0 if &ge;20% down)
+            <input type="number" id="mort-pmi" value="0" min="0" step="10" />
+          </label>
+          <label>HOA (monthly $)
+            <input type="number" id="mort-hoa" value="0" min="0" step="10" />
+          </label>
+          <button class="primary-btn" id="calc-mortgage">Calculate</button>
+        </div>
+        <div class="card results-card">
+          <h3>Monthly Payment Breakdown</h3>
+          <div class="summary-grid" id="mort-summary">
+            <div class="summary-item"><span class="label">Principal &amp; Interest</span><span class="value" id="mort-pi">—</span></div>
+            <div class="summary-item"><span class="label">Property Tax</span><span class="value" id="mort-tax-mo">—</span></div>
+            <div class="summary-item"><span class="label">Insurance</span><span class="value" id="mort-ins-mo">—</span></div>
+            <div class="summary-item"><span class="label">PMI</span><span class="value" id="mort-pmi-mo">—</span></div>
+            <div class="summary-item"><span class="label">HOA</span><span class="value" id="mort-hoa-mo">—</span></div>
+            <div class="summary-item total"><span class="label">Total Monthly</span><span class="value" id="mort-total-mo">—</span></div>
+            <div class="summary-item"><span class="label">Loan Amount</span><span class="value" id="mort-loan-amt">—</span></div>
+            <div class="summary-item"><span class="label">Total Interest Paid</span><span class="value" id="mort-total-int">—</span></div>
+            <div class="summary-item"><span class="label">Total Cost</span><span class="value" id="mort-total-cost">—</span></div>
+            <div class="summary-item"><span class="label">Break-even vs Renting (est.)</span><span class="value" id="mort-breakeven">—</span></div>
+          </div>
+          <h3 style="margin-top:1.5rem">Amortization Schedule</h3>
+          <div class="table-wrap">
+            <table id="amort-table">
+              <thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RENTAL ANALYSIS TAB -->
+    <section id="tab-rental" class="tab-content">
+      <h2>Rental Property Analysis</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Property &amp; Financing</h3>
+          <label>Purchase Price ($)
+            <input type="number" id="rent-price" value="350000" min="0" step="1000" />
+          </label>
+          <label>Down Payment (%)
+            <input type="number" id="rent-down" value="25" min="0" max="100" step="0.5" />
+          </label>
+          <label>Interest Rate (%)
+            <input type="number" id="rent-rate" value="7.0" min="0" max="30" step="0.05" />
+          </label>
+          <label>Loan Term (years)
+            <select id="rent-term">
+              <option value="30" selected>30</option>
+              <option value="20">20</option>
+              <option value="15">15</option>
+            </select>
+          </label>
+          <label>Closing Costs ($)
+            <input type="number" id="rent-closing" value="7000" min="0" step="500" />
+          </label>
+          <label>Renovation / Upfront ($)
+            <input type="number" id="rent-reno" value="5000" min="0" step="500" />
+          </label>
+          <h3>Income</h3>
+          <label>Monthly Rent ($)
+            <input type="number" id="rent-income" value="2400" min="0" step="50" />
+          </label>
+          <label>Vacancy Rate (%)
+            <input type="number" id="rent-vacancy" value="5" min="0" max="100" step="0.5" />
+          </label>
+          <label>Other Monthly Income ($)
+            <input type="number" id="rent-other-income" value="0" min="0" step="10" />
+          </label>
+          <h3>Expenses (monthly)</h3>
+          <label>Property Tax ($)
+            <input type="number" id="rent-tax" value="350" min="0" step="10" />
+          </label>
+          <label>Insurance ($)
+            <input type="number" id="rent-insurance" value="120" min="0" step="10" />
+          </label>
+          <label>Property Management (%)
+            <input type="number" id="rent-mgmt" value="8" min="0" max="100" step="0.5" />
+          </label>
+          <label>Maintenance ($)
+            <input type="number" id="rent-maint" value="150" min="0" step="10" />
+          </label>
+          <label>HOA ($)
+            <input type="number" id="rent-hoa" value="0" min="0" step="10" />
+          </label>
+          <label>Other Expenses ($)
+            <input type="number" id="rent-other-exp" value="50" min="0" step="10" />
+          </label>
+          <button class="primary-btn" id="calc-rental">Analyze</button>
+        </div>
+        <div class="card results-card">
+          <h3>Investment Metrics</h3>
+          <div class="summary-grid" id="rental-summary">
+            <div class="summary-item"><span class="label">Gross Rent (annual)</span><span class="value" id="r-gross">—</span></div>
+            <div class="summary-item"><span class="label">Effective Gross Income</span><span class="value" id="r-egi">—</span></div>
+            <div class="summary-item"><span class="label">Total Expenses (annual)</span><span class="value" id="r-exp">—</span></div>
+            <div class="summary-item"><span class="label">NOI (Net Operating Income)</span><span class="value" id="r-noi">—</span></div>
+            <div class="summary-item"><span class="label">Mortgage Payment (monthly)</span><span class="value" id="r-mortgage">—</span></div>
+            <div class="summary-item"><span class="label">Cash Flow (monthly)</span><span class="value" id="r-cashflow">—</span></div>
+            <div class="summary-item"><span class="label">Cash Flow (annual)</span><span class="value" id="r-cashflow-yr">—</span></div>
+            <div class="summary-item"><span class="label">Cap Rate</span><span class="value" id="r-cap">—</span></div>
+            <div class="summary-item"><span class="label">Cash-on-Cash Return</span><span class="value" id="r-coc">—</span></div>
+            <div class="summary-item"><span class="label">Gross Rent Multiplier</span><span class="value" id="r-grm">—</span></div>
+            <div class="summary-item"><span class="label">Total Cash Invested</span><span class="value" id="r-invested">—</span></div>
+            <div class="summary-item total"><span class="label">1% Rule</span><span class="value" id="r-one-pct">—</span></div>
+          </div>
+          <div id="rental-verdict" class="verdict"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPRECIATION TAB -->
+    <section id="tab-appreciation" class="tab-content">
+      <h2>Property Appreciation Projection</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <label>Current Home Value ($)
+            <input type="number" id="app-value" value="500000" min="0" step="1000" />
+          </label>
+          <label>Annual Appreciation Rate (%)
+            <input type="number" id="app-rate" value="3.5" min="0" max="30" step="0.1" />
+          </label>
+          <label>Projection Period (years)
+            <input type="number" id="app-years" value="30" min="1" max="50" step="1" />
+          </label>
+          <label>Current Mortgage Balance ($)
+            <input type="number" id="app-balance" value="400000" min="0" step="1000" />
+          </label>
+          <label>Annual Equity Paydown ($)
+            <input type="number" id="app-paydown" value="5000" min="0" step="500" />
+          </label>
+          <label>Inflation Rate (%)
+            <input type="number" id="app-inflation" value="2.5" min="0" max="20" step="0.1" />
+          </label>
+          <button class="primary-btn" id="calc-appreciation">Project</button>
+        </div>
+        <div class="card results-card">
+          <h3>Appreciation Summary</h3>
+          <div class="summary-grid">
+            <div class="summary-item"><span class="label">Value at End of Period</span><span class="value" id="app-final-value">—</span></div>
+            <div class="summary-item"><span class="label">Total Appreciation</span><span class="value" id="app-total-gain">—</span></div>
+            <div class="summary-item"><span class="label">Estimated Equity</span><span class="value" id="app-equity">—</span></div>
+            <div class="summary-item total"><span class="label">Real (inflation-adj.) Value</span><span class="value" id="app-real-value">—</span></div>
+          </div>
+          <h3 style="margin-top:1.5rem">Year-by-Year Projection</h3>
+          <div class="table-wrap">
+            <table id="app-table">
+              <thead><tr><th>Year</th><th>Value</th><th>Equity</th><th>Real Value</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARE TAB -->
+    <section id="tab-compare" class="tab-content">
+      <h2>Compare Properties</h2>
+      <p class="hint">Enter up to 3 properties to compare side-by-side across key metrics.</p>
+      <div class="compare-inputs" id="compare-inputs">
+        <!-- Property cards rendered by JS -->
+      </div>
+      <div style="text-align:center;margin:1rem 0">
+        <button class="primary-btn" id="calc-compare">Compare</button>
+      </div>
+      <div id="compare-results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Real Estate Planner &mdash; for educational purposes only. Consult a financial professional.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
